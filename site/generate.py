@@ -78,9 +78,20 @@ CRASH_THRESHOLD = 5      # <5/100 counts as crashed
 # missing engine reads as a tested failure rather than as "never benchmarked".
 APPLE_ROSTER = ["llamacpp", "mlx_lm", "mistralrs", "vllm_metal", "vllm_mlx",
                 "omlx", "ollama", "sglang", "hf_transformers"]
+APPLE_CORE_ROSTER = ["llamacpp", "vllm_metal", "omlx", "ollama"]
 DGX_ROSTER = ["llamacpp", "sglang", "vllm"]
 
 MACHINES = [
+    {
+        "id": "m5max",
+        "label": "Apple M5 Max",
+        "spec": "18 CPU / 40 GPU cores · 128 GB unified memory · macOS 27.2 · Metal",
+        "subdir": "m5max",       # results/<MODEL>/m5max/<split>/
+        "status": "live",
+        "note": "Core 4 Apple Silicon engines (vllm-metal, llama.cpp, omlx, ollama).",
+        "has_memory": True,
+        "roster": APPLE_CORE_ROSTER,
+    },
     {
         "id": "m5pro",
         "label": "Apple M5 Pro",
@@ -659,7 +670,7 @@ document.querySelectorAll('table').forEach(function (tb) {
     });
   });
 });
-pick('machine', 'm5pro');
+pick('machine', 'm5max');
 pick('model', 'Qwen3-0.6B');
 """
 

@@ -117,7 +117,7 @@ esac
 omlx serve \
     --model-dir "$OMLX_MODEL_DIR" \
     --port "$OMLX_PORT" \
-    --host 0.0.0.0 \
+    --host 127.0.0.1 \
     ${OMLX_CACHE_ARGS} \
     ${OMLX_SERVE_EXTRA_ARGS:-} \
     &> "$PROJECT_DIR/.frameworks/omlx_server.log" &
