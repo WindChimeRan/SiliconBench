@@ -2,16 +2,15 @@
   "n_scored": 1146,
   "n_missing_responses": 0,
   "n_extra_responses": 0,
-  "f1_weighted": 0.4172667525171371,
-  "f1_macro": 0.27237805428602285,
+  "f1_weighted": 0.42619382805765527,
+  "f1_macro": 0.31097919302354743,
   "exact_match": 0.45898778359511344,
   "request_errors": 0,
   "parse_failures": 0,
-  "oov_predictions_after_parse": 15,
+  "oov_predictions_after_parse": 0,
   "extraction_methods": {
-    "fuzzy_name": 765,
-    "json": 277,
-    "regex_category": 104
+    "json": 1145,
+    "regex_category": 1
   },
   "gold_label_distribution": {
     "Worker Strike": 178,
@@ -24,40 +23,30 @@
     "Others": 5
   },
   "pred_label_distribution": {
-    "Administrative Issue": 899,
-    "Accident": 103,
-    "Okay, let": 7,
-    "Weather": 81,
-    "AccidentOkay, let": 3,
-    "Worker Strike": 32,
-    "WorkerOkay, let": 2,
-    "Human Error": 2,
-    "AdministrativeOkay, let": 2,
-    "Administrative IssueOkay, let": 2,
-    "WeatherOkay, let": 2,
-    "AdministrOkay, let": 4,
-    "Cyber Attack": 2,
-    "Others": 2,
-    "Worker StrikeOkay, let": 2,
-    "Terrorism": 1
+    "Worker Strike": 46,
+    "Accident": 304,
+    "Administrative Issue": 570,
+    "Others": 164,
+    "Weather": 59,
+    "Cyber Attack": 3
   },
   "per_class": {
     "Weather": {
       "precision": 1.0,
-      "recall": 0.226775956284153,
-      "f1-score": 0.36971046770601335,
+      "recall": 0.16120218579234974,
+      "f1-score": 0.2776470588235294,
       "support": 366.0
     },
     "Worker Strike": {
-      "precision": 1.0,
-      "recall": 0.19101123595505617,
-      "f1-score": 0.32075471698113206,
+      "precision": 0.9782608695652174,
+      "recall": 0.25280898876404495,
+      "f1-score": 0.4017857142857143,
       "support": 178.0
     },
     "Administrative Issue": {
-      "precision": 0.35738068812430634,
-      "recall": 0.9669669669669669,
-      "f1-score": 0.5218800648298217,
+      "precision": 0.443859649122807,
+      "recall": 0.7597597597597597,
+      "f1-score": 0.5603543743078627,
       "support": 333.0
     },
     "Human Error": {
@@ -68,8 +57,8 @@
     },
     "Cyber Attack": {
       "precision": 1.0,
-      "recall": 0.5,
-      "f1-score": 0.6666666666666666,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
       "support": 4.0
     },
     "Terrorism": {
@@ -79,46 +68,41 @@
       "support": 60.0
     },
     "Accident": {
-      "precision": 0.8018867924528302,
-      "recall": 0.44502617801047123,
-      "f1-score": 0.5723905723905723,
+      "precision": 0.5328947368421053,
+      "recall": 0.8481675392670157,
+      "f1-score": 0.6545454545454545,
       "support": 191.0
     },
     "Others": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.024390243902439025,
+      "recall": 0.8,
+      "f1-score": 0.047337278106508875,
       "support": 5.0
     },
-    "micro avg": {
-      "precision": 0.4650751547303271,
-      "recall": 0.45898778359511344,
-      "f1-score": 0.46201141853315764,
-      "support": 1146.0
-    },
+    "accuracy": 0.45898778359511344,
     "macro avg": {
-      "precision": 0.5199084350721421,
-      "recall": 0.2912225421520809,
-      "f1-score": 0.30642531107177573,
+      "precision": 0.49742568742907106,
+      "recall": 0.4464923091978963,
+      "f1-score": 0.34985159215149086,
       "support": 1146.0
     },
     "weighted avg": {
-      "precision": 0.715679010910894,
+      "precision": 0.6927055356866123,
       "recall": 0.45898778359511344,
-      "f1-score": 0.4172667525171371,
+      "f1-score": 0.42619382805765527,
       "support": 1146.0
     }
   },
   "provenance": {
     "framework": "ollama",
     "framework_version": {
-      "version": "0.32.15"
+      "version": "0.40.21"
     },
-    "date": "2026-08-21T21:23:20-05:00",
+    "date": "2026-12-06T04:02:14-06:00",
     "machine": {
-      "host": "ranzhang-mac",
-      "os": "Darwin 25.6.0",
-      "chip": "Apple M5 Pro"
+      "host": "Ranrans-Mac-Studio.local",
+      "os": "Darwin 27.2.0",
+      "chip": "Apple M5 Max"
     },
     "model": "Qwen3-0.6B",
     "shots": 0

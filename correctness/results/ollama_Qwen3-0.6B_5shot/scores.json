@@ -2,16 +2,14 @@
   "n_scored": 1146,
   "n_missing_responses": 0,
   "n_extra_responses": 0,
-  "f1_weighted": 0.44619970796613895,
-  "f1_macro": 0.20512357355369618,
-  "exact_match": 0.47731239092495636,
+  "f1_weighted": 0.7518349435412548,
+  "f1_macro": 0.3966170600561221,
+  "exact_match": 0.7521815008726004,
   "request_errors": 0,
   "parse_failures": 0,
-  "oov_predictions_after_parse": 9,
+  "oov_predictions_after_parse": 8,
   "extraction_methods": {
-    "regex_category": 63,
-    "fuzzy_name": 804,
-    "json": 279
+    "json": 1146
   },
   "gold_label_distribution": {
     "Worker Strike": 178,
@@ -24,38 +22,38 @@
     "Others": 5
   },
   "pred_label_distribution": {
-    "Worker Strike": 43,
-    "Accident": 35,
-    "Administrative Issue": 876,
-    "Earthquake": 1,
-    "Weather": 168,
-    "Terrorism": 8,
-    "Worker StrikeOkay, let": 2,
-    "Administrative IssueOkay, let": 2,
-    "Okay, let": 4,
-    "Others": 2,
-    "AdministrativeOkay, let": 2,
-    "Tropical Cyclone": 1,
-    "Cargo Theft": 1,
-    "Cyber Attack": 1
+    "Worker Strike": 141,
+    "Accident": 209,
+    "Administrative Issue": 460,
+    "Tropical Cyclone": 2,
+    "Weather": 269,
+    "Cyber Attack": 33,
+    "Tornado": 1,
+    "Human Error": 4,
+    "Others": 17,
+    "Tornado Outbreak": 1,
+    "Workers Strike": 1,
+    "Tropical Storm": 2,
+    "Terrorism": 5,
+    "Hurricane Delphi": 1
   },
   "per_class": {
     "Weather": {
-      "precision": 0.9583333333333334,
-      "recall": 0.43989071038251365,
-      "f1-score": 0.602996254681648,
+      "precision": 0.9516728624535316,
+      "recall": 0.6994535519125683,
+      "f1-score": 0.8062992125984252,
       "support": 366.0
     },
     "Worker Strike": {
-      "precision": 0.9555555555555556,
-      "recall": 0.24157303370786518,
-      "f1-score": 0.38565022421524664,
+      "precision": 0.9574468085106383,
+      "recall": 0.7584269662921348,
+      "f1-score": 0.8463949843260188,
       "support": 178.0
     },
     "Administrative Issue": {
-      "precision": 0.357630979498861,
-      "recall": 0.9429429429429429,
-      "f1-score": 0.518579686209744,
+      "precision": 0.6695652173913044,
+      "recall": 0.924924924924925,
+      "f1-score": 0.776796973518285,
       "support": 333.0
     },
     "Human Error": {
@@ -65,21 +63,21 @@
       "support": 9.0
     },
     "Cyber Attack": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
+      "precision": 0.12121212121212122,
+      "recall": 1.0,
+      "f1-score": 0.21621621621621623,
       "support": 4.0
     },
     "Terrorism": {
-      "precision": 0.5,
-      "recall": 0.06666666666666667,
-      "f1-score": 0.11764705882352941,
+      "precision": 1.0,
+      "recall": 0.08333333333333333,
+      "f1-score": 0.15384615384615385,
       "support": 60.0
     },
     "Accident": {
-      "precision": 0.7142857142857143,
-      "recall": 0.13089005235602094,
-      "f1-score": 0.22123893805309736,
+      "precision": 0.7368421052631579,
+      "recall": 0.806282722513089,
+      "f1-score": 0.77,
       "support": 191.0
     },
     "Others": {
@@ -89,34 +87,34 @@
       "support": 5.0
     },
     "micro avg": {
-      "precision": 0.4810905892700088,
-      "recall": 0.47731239092495636,
-      "f1-score": 0.4791940429259746,
+      "precision": 0.7574692442882249,
+      "recall": 0.7521815008726004,
+      "f1-score": 0.7548161120840631,
       "support": 1146.0
     },
     "macro avg": {
-      "precision": 0.435725697834183,
-      "recall": 0.22774542575700119,
-      "f1-score": 0.2307640202479082,
+      "precision": 0.5545923893538443,
+      "recall": 0.5340526873720063,
+      "f1-score": 0.44619419256313736,
       "support": 1146.0
     },
     "weighted avg": {
-      "precision": 0.7036287752971913,
-      "recall": 0.47731239092495636,
-      "f1-score": 0.44619970796613895,
+      "precision": 0.8227964289304556,
+      "recall": 0.7521815008726004,
+      "f1-score": 0.7518349435412548,
       "support": 1146.0
     }
   },
   "provenance": {
     "framework": "ollama",
     "framework_version": {
-      "version": "0.32.15"
+      "version": "0.40.21"
     },
-    "date": "2026-08-21T21:33:00-05:00",
+    "date": "2026-12-06T04:03:24-06:00",
     "machine": {
-      "host": "ranzhang-mac",
-      "os": "Darwin 25.6.0",
-      "chip": "Apple M5 Pro"
+      "host": "Ranrans-Mac-Studio.local",
+      "os": "Darwin 27.2.0",
+      "chip": "Apple M5 Max"
     },
     "model": "Qwen3-0.6B",
     "shots": 5
