@@ -19,7 +19,9 @@ for script in \
     install_ollama.sh \
     install_vllm_mlx.sh \
     install_hf_transformers.sh \
-    install_sglang.sh; do
+    install_sglang.sh \
+    install_mlx_vlm.sh \
+    install_splash.sh; do
     echo "==========================================="
     echo " Running $script"
     echo "==========================================="

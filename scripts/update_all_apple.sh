@@ -18,7 +18,9 @@ for script in \
     update_ollama.sh \
     update_vllm_mlx.sh \
     update_hf_transformers.sh \
-    update_sglang.sh; do
+    update_sglang.sh \
+    update_mlx_vlm.sh \
+    update_splash.sh; do
     echo "==========================================="
     echo " Running $script"
     echo "==========================================="

@@ -78,7 +78,7 @@ CRASH_THRESHOLD = 5      # <5/100 counts as crashed
 # missing engine reads as a tested failure rather than as "never benchmarked".
 APPLE_ROSTER = ["llamacpp", "mlx_lm", "mistralrs", "vllm_metal", "vllm_mlx",
                 "omlx", "ollama", "sglang", "hf_transformers"]
-APPLE_CORE_ROSTER = ["llamacpp", "vllm_metal", "omlx", "ollama"]
+APPLE_CORE_ROSTER = ["llamacpp", "vllm_metal", "omlx", "ollama", "mlx_vlm"]
 DGX_ROSTER = ["llamacpp", "sglang", "vllm"]
 
 MACHINES = [
@@ -88,7 +88,7 @@ MACHINES = [
         "spec": "18 CPU / 40 GPU cores · 128 GB unified memory · macOS 27.2 · Metal",
         "subdir": "m5max",       # results/<MODEL>/m5max/<split>/
         "status": "live",
-        "note": "Core 4 Apple Silicon engines (vllm-metal, llama.cpp, omlx, ollama).",
+        "note": "Core Apple Silicon engines (vllm-metal, llama.cpp, omlx, ollama, mlx-vlm).",
         "has_memory": True,
         "roster": APPLE_CORE_ROSTER,
     },
@@ -129,9 +129,10 @@ MACHINES = [
 ]
 
 NAMES = {
-    "llamacpp": "llama.cpp", "mlx_lm": "mlx_lm", "mistralrs": "mistral.rs",
-    "vllm_metal": "vllm-metal", "vllm_mlx": "vllm-mlx", "omlx": "omlx",
-    "ollama": "ollama", "sglang": "sglang", "hf_transformers": "hf_transformers",
+    "llamacpp": "llama.cpp", "mlx_lm": "mlx_lm", "mlx_vlm": "mlx-vlm",
+    "mistralrs": "mistral.rs", "vllm_metal": "vllm-metal", "vllm_mlx": "vllm-mlx",
+    "omlx": "omlx", "ollama": "ollama", "sglang": "sglang", "splash": "splash",
+    "hf_transformers": "hf_transformers",
     "vllm": "vllm", "vllm-nvidia": "vllm-nvidia (ref)",
     # oMLX's prefix cache has two tiers and the harness can run either. Both
     # labels name the tier, so no row reads as plain "omlx" and leaves a reader

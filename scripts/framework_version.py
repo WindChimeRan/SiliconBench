@@ -132,20 +132,28 @@ def probe(fw):
             d = _git(FRAMEWORKS_DIR / "sglang")
             d.update(_dist(VENVS_DIR / "sglang/bin/python", "sglang", "torch"))
             return d
+
+        if fw == "mlx_vlm":
+            return _dist(VENVS_DIR / "mlx_vlm/bin/python", "mlx-vlm", "mlx")
+
+        if fw == "splash":
+            v = _run(["splash", "--version"])
+            return {"version": v.split()[-1]} if v else {}
     except Exception:
         pass
     return {}
 
 
 ALL = ["llamacpp", "mlx_lm", "omlx", "vllm_metal", "vllm_mlx",
-       "mistralrs", "ollama", "hf_transformers", "sglang"]
+       "mistralrs", "ollama", "hf_transformers", "sglang",
+       "mlx_vlm", "splash"]
 
 
 def describe(fw):
     """Probe result plus a guaranteed 'version' key (null when unknown)."""
     d = probe(fw) or {}
     if "version" not in d:
-        for k in ("vllm_metal", "mlx-lm", "omlx", "vllm-mlx", "transformers", "sglang"):
+        for k in ("vllm_metal", "mlx-lm", "mlx-vlm", "omlx", "vllm-mlx", "transformers", "sglang"):
             if d.get(k):
                 d["version"] = d[k]
                 break

@@ -128,6 +128,18 @@ if [ -d "$VENVS_DIR/sglang" ]; then
 else
     warn "sglang venv not found" "Run: scripts/install_sglang.sh"
 fi
+
+if [ -d "$VENVS_DIR/mlx_vlm" ]; then
+    ok "mlx_vlm"
+else
+    warn "mlx_vlm venv not found" "Run: scripts/install_mlx_vlm.sh"
+fi
+
+if command -v splash &>/dev/null; then
+    ok "splash"
+else
+    warn "splash not found" "Run: scripts/install_splash.sh"
+fi
 echo ""
 
 # --- Models ---
