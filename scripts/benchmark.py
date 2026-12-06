@@ -107,10 +107,12 @@ async def benchmark_single(
         "temperature": 0.0,
         "stream": True,
         "stream_options": {"include_usage": True},
-        # Forward enable_thinking=False to the Jinja chat template. Required
-        # for Gemma4-E4B-it (its template defaults thinking on); harmless on
-        # templates that don't read the kwarg. Vllm/llamacpp/mlx-vlm all
-        # honor this OpenAI extension.
+        # Disable thinking for reasoning-capable models (Qwen3, Gemma4, ...).
+        # Send both OpenAI-standard reasoning_effort="none" (honored by
+        # Ollama's /v1/chat/completions, vLLM, SGLang) and
+        # chat_template_kwargs (honored by vLLM/llama.cpp/mlx-vlm Jinja
+        # templates; harmless on templates that don't read the kwarg).
+        "reasoning_effort": "none",
         "chat_template_kwargs": {"enable_thinking": False},
     }
 

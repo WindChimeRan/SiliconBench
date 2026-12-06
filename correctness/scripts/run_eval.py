@@ -44,10 +44,14 @@ async def one_request(
         "top_p": top_p,
         "stream": False,
         # Disable thinking for templates that opt into it (Qwen3, Gemma4,
-        # ...). Forwarded to the Jinja chat template by vllm/llamacpp/
-        # mlx-vlm; harmless on templates that don't read the kwarg. Without
-        # this, Gemma4-E4B-it consumed the entire 256-token max_tokens
-        # budget on reasoning and never emitted JSON, scoring F1≈0.14.
+        # ...). Send both the OpenAI-standard reasoning_effort="none"
+        # (honored by Ollama's /v1/chat/completions, vLLM, SGLang) and
+        # chat_template_kwargs (forwarded to the Jinja chat template by
+        # vllm/llamacpp/mlx-vlm; harmless on templates that don't read it).
+        # Without this, Ollama leaves thinking on for Qwen3 (truncating at
+        # 256 tokens, F1≈0.45) and Gemma4-E4B-it consumes the entire budget
+        # on reasoning (F1≈0.14).
+        "reasoning_effort": "none",
         "chat_template_kwargs": {"enable_thinking": False},
     }
 
