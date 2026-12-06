@@ -134,12 +134,6 @@ if [ -d "$VENVS_DIR/mlx_vlm" ]; then
 else
     warn "mlx_vlm venv not found" "Run: scripts/install_mlx_vlm.sh"
 fi
-
-if command -v splash &>/dev/null; then
-    ok "splash"
-else
-    warn "splash not found" "Run: scripts/install_splash.sh"
-fi
 echo ""
 
 # --- Models ---

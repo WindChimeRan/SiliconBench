@@ -86,7 +86,6 @@ cleanup() {
     pkill -f "transformers serve" 2>/dev/null || true
     pkill -f "sglang.launch_server" 2>/dev/null || true
     pkill -f "mlx_vlm.server" 2>/dev/null || true
-    pkill -f "splash serve" 2>/dev/null || true
     sleep 5  # let processes die and release memory
 }
 
@@ -109,7 +108,6 @@ FRAMEWORKS=(
     "hf_transformers:$HF_TRANSFORMERS_PORT:serve_hf_transformers.sh:stop_hf_transformers.sh:$HF_MODEL"
     "sglang:$SGLANG_PORT:serve_sglang.sh:stop_sglang.sh:$HF_MODEL"
     "mlx_vlm:$MLX_VLM_PORT:serve_mlx_vlm.sh:stop_mlx_vlm.sh:$MLX_MODEL"
-    "splash:$SPLASH_PORT:serve_splash.sh:stop_splash.sh:"
 )
 
 # Bump context window for agent split — prompts reach ~8.8K tokens.

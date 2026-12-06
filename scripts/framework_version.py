@@ -135,10 +135,6 @@ def probe(fw):
 
         if fw == "mlx_vlm":
             return _dist(VENVS_DIR / "mlx_vlm/bin/python", "mlx-vlm", "mlx")
-
-        if fw == "splash":
-            v = _run(["splash", "--version"])
-            return {"version": v.split()[-1]} if v else {}
     except Exception:
         pass
     return {}
@@ -146,7 +142,7 @@ def probe(fw):
 
 ALL = ["llamacpp", "mlx_lm", "omlx", "vllm_metal", "vllm_mlx",
        "mistralrs", "ollama", "hf_transformers", "sglang",
-       "mlx_vlm", "splash"]
+       "mlx_vlm"]
 
 
 def describe(fw):

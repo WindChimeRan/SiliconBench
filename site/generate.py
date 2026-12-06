@@ -131,7 +131,7 @@ MACHINES = [
 NAMES = {
     "llamacpp": "llama.cpp", "mlx_lm": "mlx_lm", "mlx_vlm": "mlx-vlm",
     "mistralrs": "mistral.rs", "vllm_metal": "vllm-metal", "vllm_mlx": "vllm-mlx",
-    "omlx": "omlx", "ollama": "ollama", "sglang": "sglang", "splash": "splash",
+    "omlx": "omlx", "ollama": "ollama", "sglang": "sglang",
     "hf_transformers": "hf_transformers",
     "vllm": "vllm", "vllm-nvidia": "vllm-nvidia (ref)",
     # oMLX's prefix cache has two tiers and the harness can run either. Both
