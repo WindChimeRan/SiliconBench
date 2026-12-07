@@ -20,7 +20,8 @@ for script in \
     install_vllm_mlx.sh \
     install_hf_transformers.sh \
     install_sglang.sh \
-    install_mlx_vlm.sh; do
+    install_mlx_vlm.sh \
+    install_splash.sh; do
     echo "==========================================="
     echo " Running $script"
     echo "==========================================="

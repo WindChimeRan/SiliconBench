@@ -1,0 +1,125 @@
+{
+  "framework": "mlx_vlm",
+  "framework_version": {
+    "mlx-vlm": "0.8.3",
+    "mlx": "0.32.5",
+    "version": "0.8.3"
+  },
+  "run_config": {
+    "concurrency_levels": [
+      1,
+      2,
+      4
+    ],
+    "levels_share_server": false,
+    "requests_per_level": 100,
+    "warmup": 3,
+    "split": "agent",
+    "prompts": "hub@3e9fa20c6fc6de333c5cb40e5da46d001194443c",
+    "serve_env": {
+      "LLAMACPP_CTX_SIZE": "65536",
+      "OLLAMA_CONTEXT_LENGTH": "16384",
+      "OMLX_CACHE_MODE": "ram",
+      "OMLX_HOT_CACHE_SIZE": "8GB",
+      "VLLM_METAL_MAX_MODEL_LEN": "16384"
+    }
+  },
+  "model": "/Users/ranran/workspace/SiliconBench/.models/Qwen3.6-35B-A3B-4bit-mlx",
+  "endpoint": "http://localhost:8012",
+  "timestamp": "2026-12-06T20:12:02",
+  "machine": {
+    "host": "Ranrans-Mac-Studio.local",
+    "chip": "Apple M5 Max",
+    "os": "Darwin 27.2.0"
+  },
+  "concurrency_results": [
+    {
+      "concurrency": 1,
+      "num_requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "total_tokens_generated": 6997,
+      "total_output_tokens": 7225,
+      "tokens_per_chunk": 1.0325853937401743,
+      "total_input_tokens": 461760,
+      "server_usage_available": true,
+      "ttft_avg_ms": 827.2125599416904,
+      "ttft_p50_ms": 669.1521250177175,
+      "ttft_p99_ms": 1798.0062910355628,
+      "throughput_avg_tps": 136.67810813122094,
+      "throughput_p50_tps": 134.56302494937896,
+      "itl_avg_ms": 7.31646065103511,
+      "itl_p50_ms": 7.25194117437829,
+      "latency_avg_s": 1.3557726275408641,
+      "latency_p50_s": 1.2819132921285927,
+      "latency_p99_s": 3.005364791955799,
+      "output_throughput_tps": 53.28776208167741,
+      "input_throughput_tps": 3405.6964731952053,
+      "total_token_throughput_tps": 3458.984235276883,
+      "wall_time_s": 135.5846017501317,
+      "error_samples": [],
+      "sanity_warnings": [
+        "68/100 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.12x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 2,
+      "num_requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "total_tokens_generated": 7941,
+      "total_output_tokens": 8170,
+      "tokens_per_chunk": 1.0288376778743231,
+      "total_input_tokens": 461760,
+      "server_usage_available": true,
+      "ttft_avg_ms": 1682.6957491785288,
+      "ttft_p50_ms": 1517.8287499584258,
+      "ttft_p99_ms": 4344.1258748061955,
+      "throughput_avg_tps": 41.88960648212866,
+      "throughput_p50_tps": 55.31117148064851,
+      "itl_avg_ms": 23.872270092263328,
+      "itl_p50_ms": 18.018991513936605,
+      "latency_avg_s": 3.6413758462574335,
+      "latency_p50_s": 3.2169620420318097,
+      "latency_p99_s": 13.129287416813895,
+      "output_throughput_tps": 44.80547370430035,
+      "input_throughput_tps": 2532.359306939746,
+      "total_token_throughput_tps": 2577.1647806440465,
+      "wall_time_s": 182.34379249997437,
+      "error_samples": [],
+      "sanity_warnings": [
+        "68/100 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.13x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 4,
+      "num_requests": 100,
+      "successful": 100,
+      "failed": 0,
+      "total_tokens_generated": 7420,
+      "total_output_tokens": 7635,
+      "tokens_per_chunk": 1.028975741239892,
+      "total_input_tokens": 461760,
+      "server_usage_available": true,
+      "ttft_avg_ms": 3154.624927113764,
+      "ttft_p50_ms": 2653.19541702047,
+      "ttft_p99_ms": 9892.979625146836,
+      "throughput_avg_tps": 17.856442850031943,
+      "throughput_p50_tps": 16.61135328678102,
+      "itl_avg_ms": 56.00219530835678,
+      "itl_p50_ms": 61.7901325134524,
+      "latency_avg_s": 7.433573615390341,
+      "latency_p50_s": 6.203405834035948,
+      "latency_p99_s": 27.04808329208754,
+      "output_throughput_tps": 40.9858245858009,
+      "input_throughput_tps": 2478.796903829656,
+      "total_token_throughput_tps": 2519.782728415457,
+      "wall_time_s": 186.28391833417118,
+      "error_samples": [],
+      "sanity_warnings": [
+        "67/100 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.14x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    }
+  ],
+  "total_duration_s": 518.7623570403084
+}

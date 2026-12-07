@@ -19,6 +19,7 @@ VLLM_MLX_PORT=8008
 HF_TRANSFORMERS_PORT=8009
 SGLANG_PORT=8010
 MLX_VLM_PORT=8012
+SPLASH_PORT=8013
 
 # Model profile — set APPLEBENCH_MODEL env var to switch models
 # Default: qwen3-0.6b. See models/*.sh for available profiles.
