@@ -132,7 +132,7 @@ NAMES = {
     "llamacpp": "llama.cpp", "mlx_lm": "mlx_lm", "mlx_vlm": "mlx-vlm",
     "mistralrs": "mistral.rs", "vllm_metal": "vllm-metal", "vllm_mlx": "vllm-mlx",
     "omlx": "omlx", "ollama": "ollama", "sglang": "sglang",
-    "splash": "splash (DFlash2)", "hf_transformers": "hf_transformers",
+    "splash": "splash*", "hf_transformers": "hf_transformers",
     "vllm": "vllm", "vllm-nvidia": "vllm-nvidia (ref)",
     # oMLX's prefix cache has two tiers and the harness can run either. Both
     # labels name the tier, so no row reads as plain "omlx" and leaves a reader
@@ -752,6 +752,12 @@ def machine_section(repo, machine, commit):
                             + "</div></div>")
             inner.append(snapshot_line(splits, mroster))
             inner.append(f'<div class="splits">{"".join(cols)}</div>')
+            if any("splash" in rows for rows in splits.values()):
+                inner.append(
+                    '<p class="scopenote">* splash runs DFlash2 speculative '
+                    'decoding unconditionally (no CLI flag to disable '
+                    'drafting); all other stacks here decode without '
+                    'speculative decoding.</p>')
             fid = load_fidelity(repo, model)
             if machine["id"] != "dgxspark" and fid:
                 inner.append(
