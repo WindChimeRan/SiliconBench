@@ -35,6 +35,25 @@ else
     exit 1
 fi
 
+if [ -n "${SPLASH_DRAFT_MODEL:-}" ]; then
+    SPLASH_ARGS+=(--draft-model "$SPLASH_DRAFT_MODEL")
+elif [ -n "${HF_HUB_CACHE:-}" ] && [ -n "${MODEL_NAME:-}" ]; then
+    # Auto-detect cached incoai DFlash2 draft when serving a local --model-dir
+    # (Splash's --model-dir mode runs offline and won't resolve Hub refs).
+    _family=""
+    case "$MODEL_NAME" in
+        Qwen3.6-35B-A3B*) _family="Qwen3.6-35B-A3B" ;;
+        Qwen3.8-27B*)     _family="Qwen3.8-27B" ;;
+        Qwen4-35B-A3B*)   _family="Qwen4-35B-A3B" ;;
+    esac
+    if [ -n "$_family" ]; then
+        _snap=$(ls -dt "$HF_HUB_CACHE/models--incoai--${_family}-DFlash2/snapshots/"* 2>/dev/null | head -n 1 || true)
+        if [ -n "$_snap" ] && [ -d "$_snap" ]; then
+            SPLASH_ARGS+=(--draft-model "$_snap")
+        fi
+    fi
+fi
+
 if [ "${SPLASH_ENABLE_VISION:-0}" != "1" ]; then
     SPLASH_ARGS+=(--language-only)
 fi

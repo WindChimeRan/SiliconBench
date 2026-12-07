@@ -10,6 +10,7 @@ MLX_REPO="mlx-community/gemma-4-e4b-it-bf16"
 MLX_DIR_NAME="gemma-4-e4b-it-bf16-mlx"
 HF_REPO="google/gemma-4-E4B-it"
 HF_DIR_NAME="Gemma-4-E4B-it"
+OLLAMA_MODEL_NAME="gemma4:e4b-it-bf16"
 # The mlx-community port is a multimodal mlx-vlm package (vision_tower,
 # audio_tower, language_model.* keys). The mlx_lm slot serves it with
 # mlx_lm regardless: if mlx_lm can't load this checkpoint, that failure is

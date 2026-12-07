@@ -11,6 +11,7 @@ MLX_REPO="mlx-community/Qwen3.5-0.8B-bf16"
 MLX_DIR_NAME="Qwen3.5-0.8B-bf16-mlx"
 HF_REPO="Qwen/Qwen3.5-0.8B"
 HF_DIR_NAME="Qwen3.5-0.8B"
+OLLAMA_MODEL_NAME="qwen3.5:0.8b-bf16"
 # The mlx-community port is a multimodal mlx-vlm package (vision_tower,
 # language_model.* keys). mlx_lm handles it natively — models/qwen3_5.py
 # sanitize() drops the vision tower and keeps the language_model.* keys —

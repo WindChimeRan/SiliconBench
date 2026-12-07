@@ -78,7 +78,8 @@ CRASH_THRESHOLD = 5      # <5/100 counts as crashed
 # missing engine reads as a tested failure rather than as "never benchmarked".
 APPLE_ROSTER = ["llamacpp", "mlx_lm", "mistralrs", "vllm_metal", "vllm_mlx",
                 "omlx", "ollama", "sglang", "hf_transformers"]
-APPLE_CORE_ROSTER = ["llamacpp", "vllm_metal", "omlx", "ollama", "mlx_vlm"]
+APPLE_CORE_ROSTER = ["llamacpp", "mlx_lm", "mlx_vlm", "vllm_metal",
+                     "omlx", "ollama", "splash"]
 DGX_ROSTER = ["llamacpp", "sglang", "vllm"]
 
 MACHINES = [
@@ -88,9 +89,10 @@ MACHINES = [
         "spec": "18 CPU / 40 GPU cores · 128 GB unified memory · macOS 27.2 · Metal",
         "subdir": "m5max",       # results/<MODEL>/m5max/<split>/
         "status": "live",
-        "note": "Core Apple Silicon engines (vllm-metal, llama.cpp, omlx, ollama, mlx-vlm).",
+        "note": "7 Apple Silicon engines (vllm-metal, llama.cpp, omlx, ollama, mlx_lm, mlx-vlm, splash).",
         "has_memory": True,
         "roster": APPLE_CORE_ROSTER,
+        "blank_missing": True,
     },
     {
         "id": "m5pro",
@@ -355,7 +357,21 @@ def nostart_row(fw, levels=None):
             + x * len(levels or LEVELS) + spark + dash + spark + dash + "</tr>")
 
 
-def split_table(rows, has_memory, versions=None, roster=None, levels=None):
+def blank_row(fw, levels=None):
+    """A roster framework that does not support this model: rendered with
+    blank cells rather than a failure cross, sinking to the bottom on sort."""
+    name = NAMES.get(fw, fw)
+    empty = ('<td class="num muted" data-t="0" data-v="0" '
+             'title="not supported for this model"></td>')
+    spark = '<td class="spark muted"></td>'
+    return (f'<tr class="nostart-row"><td class="stack" '
+            f'data-v="{esc(name.lower())}"><span class="prov" '
+            f'title="not supported for this model">{esc(name)}</span></td>'
+            + empty * len(levels or LEVELS) + spark + empty + spark + empty + "</tr>")
+
+
+def split_table(rows, has_memory, versions=None, roster=None, levels=None,
+                blank_missing=False):
     levels = levels or LEVELS
     sort_level = levels[-1]
     head = ('<tr><th data-sort="text" data-dir="asc" '
@@ -399,7 +415,8 @@ def split_table(rows, has_memory, versions=None, roster=None, levels=None):
         if fw in RETIRED:
             continue
         if fw not in rows:                # roster engine with no result file
-            body.append(nostart_row(fw, levels))
+            body.append(blank_row(fw, levels) if blank_missing
+                        else nostart_row(fw, levels))
             continue
         row = rows[fw]
         tds = "".join(tput_cell(row["cells"].get(c)) for c in levels)
@@ -735,8 +752,9 @@ def machine_section(repo, machine, commit):
             mlevels = MODEL_LEVELS.get(model, LEVELS)
             # An explicit [] roster means "only engines with a result file":
             # no "did not start" rows for a model run against a subset.
-            mroster = (MODEL_ROSTER[model] if model in MODEL_ROSTER
-                       else machine.get("roster"))
+            mroster = (machine.get("roster") if machine.get("blank_missing")
+                       else (MODEL_ROSTER[model] if model in MODEL_ROSTER
+                             else machine.get("roster")))
             if MODEL_NOTE.get(model):
                 inner.append(f'<div class="placeholder">'
                              f'{esc(MODEL_NOTE[model])}</div>')
@@ -748,7 +766,8 @@ def machine_section(repo, machine, commit):
                          else "agent split (~4K-token prompts)")
                 cols.append(f'<div><h3>{esc(title)}</h3><div class="tablewrap">'
                             + split_table(splits[split], machine["has_memory"],
-                                          versions, mroster, mlevels)
+                                          versions, mroster, mlevels,
+                                          blank_missing=machine.get("blank_missing", False))
                             + "</div></div>")
             inner.append(snapshot_line(splits, mroster))
             inner.append(f'<div class="splits">{"".join(cols)}</div>')

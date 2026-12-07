@@ -19,5 +19,6 @@ MLX_REPO="mlx-community/Qwen3.8-27B-8bit"
 MLX_DIR_NAME="Qwen3.8-27B-8bit-mlx"
 HF_REPO="mlx-community/Qwen3.8-27B-8bit"
 HF_DIR_NAME="Qwen3.8-27B-8bit-mlx"
+OLLAMA_MODEL_NAME="qwen3.8:27b-q8_0"
 # Four fast Mac engines only (llamacpp, mlx_lm, omlx, vllm_metal); the slow
 # engines and ollama are out of scope for this profile.
