@@ -1,0 +1,137 @@
+{
+  "framework": "llamacpp",
+  "framework_version": {
+    "commit": "5e070c0360bf0e32d2d2c4c8ff4f360f6dd2a566",
+    "version": "5e070c036",
+    "commit_date": "2026-12-08T12:22:31+01:00"
+  },
+  "run_config": {
+    "concurrency_levels": [
+      1,
+      2,
+      4
+    ],
+    "levels_share_server": false,
+    "requests_per_level": 100,
+    "warmup": 3,
+    "split": "agent",
+    "prompts": "hub@3e9fa20c6fc6de333c5cb40e5da46d001194443c",
+    "serve_env": {
+      "LLAMACPP_CTX_SIZE": "65536",
+      "OLLAMA_CONTEXT_LENGTH": "16384",
+      "OMLX_CACHE_MODE": "ram",
+      "OMLX_HOT_CACHE_SIZE": "8GB",
+      "VLLM_METAL_MAX_MODEL_LEN": "16384"
+    }
+  },
+  "model": "/Users/ranran/workspace/SiliconBench/.models/Inkling-2-Mini-UD-Q4_K_M.gguf",
+  "endpoint": "http://localhost:8001",
+  "timestamp": "2026-12-08T07:27:14",
+  "machine": {
+    "host": "Ranrans-Mac-Studio.local",
+    "chip": "Apple M5 Max",
+    "os": "Darwin 27.2.0"
+  },
+  "concurrency_results": [
+    {
+      "concurrency": 1,
+      "num_requests": 100,
+      "successful": 97,
+      "failed": 3,
+      "total_tokens_generated": 16225,
+      "total_output_tokens": 18798,
+      "tokens_per_chunk": 1.1585824345146378,
+      "total_input_tokens": 560375,
+      "server_usage_available": true,
+      "ttft_avg_ms": 6266.232683040086,
+      "ttft_p50_ms": 4595.642166910693,
+      "ttft_p99_ms": 18726.013999897987,
+      "throughput_avg_tps": 36.71382361368336,
+      "throughput_p50_tps": 33.91607298151659,
+      "itl_avg_ms": 27.23769691008966,
+      "itl_p50_ms": 27.361881698244343,
+      "latency_avg_s": 12.213798783033049,
+      "latency_p50_s": 10.308071792125702,
+      "latency_p99_s": 28.19160491693765,
+      "output_throughput_tps": 15.764825535049201,
+      "input_throughput_tps": 469.9550010215553,
+      "total_token_throughput_tps": 485.7198265566045,
+      "wall_time_s": 1192.4013975420967,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a017_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a067_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "55/97 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.61x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 2,
+      "num_requests": 100,
+      "successful": 97,
+      "failed": 3,
+      "total_tokens_generated": 15915,
+      "total_output_tokens": 18700,
+      "tokens_per_chunk": 1.1749921457744266,
+      "total_input_tokens": 560375,
+      "server_usage_available": true,
+      "ttft_avg_ms": 7225.581394810921,
+      "ttft_p50_ms": 5066.116875037551,
+      "ttft_p99_ms": 28085.691374959424,
+      "throughput_avg_tps": 12.899626096073838,
+      "throughput_p50_tps": 13.448443785116382,
+      "itl_avg_ms": 77.52162679384656,
+      "itl_p50_ms": 66.23707188771584,
+      "latency_avg_s": 24.285901845795266,
+      "latency_p50_s": 23.413054625038058,
+      "latency_p99_s": 51.837120540905744,
+      "output_throughput_tps": 15.787654413649472,
+      "input_throughput_tps": 473.10197016303863,
+      "total_token_throughput_tps": 488.8896245766881,
+      "wall_time_s": 1184.4698085000273,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a017_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a067_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "54/97 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.73x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 4,
+      "num_requests": 100,
+      "successful": 97,
+      "failed": 3,
+      "total_tokens_generated": 15147,
+      "total_output_tokens": 17796,
+      "tokens_per_chunk": 1.1748861160625867,
+      "total_input_tokens": 560375,
+      "server_usage_available": true,
+      "ttft_avg_ms": 8158.695088027372,
+      "ttft_p50_ms": 5176.955915987492,
+      "ttft_p99_ms": 27890.0339580141,
+      "throughput_avg_tps": 6.10339467368382,
+      "throughput_p50_tps": 5.635571072667819,
+      "itl_avg_ms": 163.84324682651254,
+      "itl_p50_ms": 146.8643614683639,
+      "latency_avg_s": 41.96872031273676,
+      "latency_p50_s": 40.51108412491158,
+      "latency_p99_s": 91.9862120829057,
+      "output_throughput_tps": 17.335156862998833,
+      "input_throughput_tps": 545.8635944652152,
+      "total_token_throughput_tps": 563.198751328214,
+      "wall_time_s": 1026.5843072920106,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a017_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a067_vlong_hermes' (requested max_tokens=256, finish_reason=stop)",
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "57/97 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.68x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    }
+  ],
+  "total_duration_s": 3555.5186733342707
+}

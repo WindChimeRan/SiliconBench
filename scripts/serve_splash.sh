@@ -45,6 +45,7 @@ elif [ -n "${HF_HUB_CACHE:-}" ] && [ -n "${MODEL_NAME:-}" ]; then
         Qwen3.6-35B-A3B*) _family="Qwen3.6-35B-A3B" ;;
         Qwen3.8-27B*)     _family="Qwen3.8-27B" ;;
         Qwen4-35B-A3B*)   _family="Qwen4-35B-A3B" ;;
+        Inkling-2-Mini*)  _family="Inkling-2-Mini" ;;
     esac
     if [ -n "$_family" ]; then
         _snap=$(ls -dt "$HF_HUB_CACHE/models--incoai--${_family}-DFlash2/snapshots/"* 2>/dev/null | head -n 1 || true)

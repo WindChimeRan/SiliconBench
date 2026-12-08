@@ -32,7 +32,7 @@ from datetime import date
 from pathlib import Path
 
 MODELS = ["Qwen3-0.6B", "Qwen3.5-0.8B", "Gemma-4-E4B-it", "Qwen3.8-27B",
-          "Qwen3.6-35B-A3B-4bit"]
+          "Qwen3.6-35B-A3B-4bit", "Inkling-2-Mini"]
 LEVELS = [1, 8, 16]
 
 # Per-model overrides. A model benchmarked at different concurrency levels, or
@@ -43,8 +43,11 @@ LEVELS = [1, 8, 16]
 #                   with a result file", i.e. no "did not start" rows at all,
 #                   for a model that was deliberately run against a subset.
 #   MODEL_NOTE    - caveat shown above that model's tables.
-MODEL_LEVELS = {"Qwen3.8-27B": [1, 2, 4], "Qwen3.6-35B-A3B-4bit": [1, 2, 4]}
-MODEL_ROSTER = {"Qwen3.8-27B": [], "Qwen3.6-35B-A3B-4bit": []}
+MODEL_LEVELS = {"Qwen3.8-27B": [1, 2, 4], "Qwen3.6-35B-A3B-4bit": [1, 2, 4],
+                "Inkling-2-Mini": [1, 2, 4]}
+MODEL_ROSTER = {"Qwen3.8-27B": [], "Qwen3.6-35B-A3B-4bit": [],
+                "Inkling-2-Mini": []}
+MODEL_SPEC_STAR = {"Inkling-2-Mini": {"vllm_metal", "splash"}}
 MODEL_NOTE = {
     "Qwen3.8-27B":
         "8-bit weights (GGUF Q8_0 for llama.cpp; the mlx-community affine-8bit "
@@ -371,7 +374,7 @@ def blank_row(fw, levels=None):
 
 
 def split_table(rows, has_memory, versions=None, roster=None, levels=None,
-                blank_missing=False):
+                blank_missing=False, starred=None):
     levels = levels or LEVELS
     sort_level = levels[-1]
     head = ('<tr><th data-sort="text" data-dir="asc" '
@@ -421,6 +424,8 @@ def split_table(rows, has_memory, versions=None, roster=None, levels=None,
         row = rows[fw]
         tds = "".join(tput_cell(row["cells"].get(c)) for c in levels)
         name = NAMES.get(fw, fw)
+        if starred and fw in starred and not name.endswith("*"):
+            name = f"{name}*"
         tip = []
         if row.get("timestamp"):
             tip.append(f"benchmarked {norm_date(row['timestamp'][:10])}")
@@ -767,11 +772,21 @@ def machine_section(repo, machine, commit):
                 cols.append(f'<div><h3>{esc(title)}</h3><div class="tablewrap">'
                             + split_table(splits[split], machine["has_memory"],
                                           versions, mroster, mlevels,
-                                          blank_missing=machine.get("blank_missing", False))
+                                          blank_missing=machine.get("blank_missing", False),
+                                          starred=MODEL_SPEC_STAR.get(model))
                             + "</div></div>")
             inner.append(snapshot_line(splits, mroster))
             inner.append(f'<div class="splits">{"".join(cols)}</div>')
-            if any("splash" in rows for rows in splits.values()):
+            if model == "Inkling-2-Mini" and any(
+                fw in rows for rows in splits.values() for fw in ("vllm_metal", "splash")
+            ):
+                inner.append(
+                    '<p class="scopenote">* vllm-metal* (PR #1517, RedHatAI '
+                    'DFlash2 K=8) and splash* (incoai DFlash2) run DFlash2 '
+                    'speculative decoding; other stacks here decode without '
+                    'speculative decoding. Blank rows indicate frameworks '
+                    'that do not support Inkling-2-Mini yet.</p>')
+            elif any("splash" in rows for rows in splits.values()):
                 inner.append(
                     '<p class="scopenote">* splash runs DFlash2 speculative '
                     'decoding unconditionally (no CLI flag to disable '

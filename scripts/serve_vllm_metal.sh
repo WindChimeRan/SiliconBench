@@ -27,6 +27,11 @@ echo "=== Starting vllm-metal server on port $VLLM_METAL_PORT ==="
 # Keep these assignments on unbroken continuation lines: a comment between them
 # terminates the chain, so the ones above it silently become shell-local
 # assignments instead of being exported to the server process.
+SPEC_ARGS=()
+if [ -n "${VLLM_METAL_SPECULATIVE_CONFIG:-}" ]; then
+    SPEC_ARGS=(--speculative-config "$VLLM_METAL_SPECULATIVE_CONFIG")
+fi
+
 VLLM_METAL_USE_PAGED_ATTENTION=1 \
 VLLM_METAL_MEMORY_FRACTION="${VLLM_METAL_MEMORY_FRACTION:-auto}" \
 vllm serve "$HF_MODEL" \
@@ -34,15 +39,22 @@ vllm serve "$HF_MODEL" \
     --host 0.0.0.0 \
     --enable-prefix-caching \
     --max-model-len "${VLLM_METAL_MAX_MODEL_LEN:-4096}" \
+    "${SPEC_ARGS[@]}" \
     ${VLLM_METAL_SERVE_EXTRA_ARGS:-} \
     &> "$PROJECT_DIR/.frameworks/vllm_metal_server.log" &
 
 echo $! > "$PROJECT_DIR/.frameworks/vllm_metal_server.pid"
-echo "PID: $(cat "$PROJECT_DIR/.frameworks/vllm_metal_server.pid")"
+VLLM_PID=$(cat "$PROJECT_DIR/.frameworks/vllm_metal_server.pid")
+echo "PID: $VLLM_PID"
 
 # Wait for server to be ready
 echo "Waiting for server to be ready..."
 for i in $(seq 1 300); do
+    if ! kill -0 "$VLLM_PID" 2>/dev/null; then
+        echo "Error: vllm-metal server process $VLLM_PID died during startup"
+        tail -25 "$PROJECT_DIR/.frameworks/vllm_metal_server.log"
+        exit 1
+    fi
     if curl -s "http://localhost:$VLLM_METAL_PORT/v1/models" > /dev/null 2>&1; then
         echo "vllm-metal server is ready on port $VLLM_METAL_PORT"
         exit 0
