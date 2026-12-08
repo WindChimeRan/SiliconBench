@@ -1,0 +1,131 @@
+{
+  "framework": "llamacpp",
+  "framework_version": {
+    "commit": "2ed8d0971bdc7b488dd58d21fd6ce1a0dc2b5737",
+    "version": "2ed8d0971",
+    "commit_date": "2026-12-06T11:21:58+08:00"
+  },
+  "run_config": {
+    "concurrency_levels": [
+      1,
+      2,
+      4
+    ],
+    "levels_share_server": false,
+    "requests_per_level": 100,
+    "warmup": 3,
+    "split": "agent",
+    "prompts": "hub@3e9fa20c6fc6de333c5cb40e5da46d001194443c",
+    "serve_env": {
+      "LLAMACPP_CTX_SIZE": "65536",
+      "OLLAMA_CONTEXT_LENGTH": "16384",
+      "OMLX_CACHE_MODE": "ram",
+      "OMLX_HOT_CACHE_SIZE": "8GB",
+      "VLLM_METAL_MAX_MODEL_LEN": "16384"
+    }
+  },
+  "model": "/Users/ranran/workspace/SiliconBench/.models/Qwen3.8-27B-Q8_0.gguf",
+  "endpoint": "http://localhost:8001",
+  "timestamp": "2026-12-07T08:29:11",
+  "machine": {
+    "host": "Ranrans-Mac-Studio.local",
+    "chip": "Apple M5 Max",
+    "os": "Darwin 27.2.0"
+  },
+  "concurrency_results": [
+    {
+      "concurrency": 1,
+      "num_requests": 100,
+      "successful": 99,
+      "failed": 1,
+      "total_tokens_generated": 6739,
+      "total_output_tokens": 6838,
+      "tokens_per_chunk": 1.0146906069149726,
+      "total_input_tokens": 460159,
+      "server_usage_available": true,
+      "ttft_avg_ms": 5009.500952787942,
+      "ttft_p50_ms": 3810.960875125602,
+      "ttft_p99_ms": 13878.960957983509,
+      "throughput_avg_tps": 18.244644479583528,
+      "throughput_p50_tps": 17.992128106083758,
+      "itl_avg_ms": 54.810604893893064,
+      "itl_p50_ms": 53.15488769227396,
+      "latency_avg_s": 8.791318773143841,
+      "latency_p50_s": 8.030173833016306,
+      "latency_p99_s": 20.33624158287421,
+      "output_throughput_tps": 7.85656889009849,
+      "input_throughput_tps": 528.7029663496389,
+      "total_token_throughput_tps": 536.5595352397374,
+      "wall_time_s": 870.3544887918979,
+      "error_samples": [
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "29/99 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.06x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 2,
+      "num_requests": 100,
+      "successful": 99,
+      "failed": 1,
+      "total_tokens_generated": 6739,
+      "total_output_tokens": 6838,
+      "tokens_per_chunk": 1.0146906069149726,
+      "total_input_tokens": 460159,
+      "server_usage_available": true,
+      "ttft_avg_ms": 6288.856561018173,
+      "ttft_p50_ms": 4328.079332830384,
+      "ttft_p99_ms": 24781.836916925386,
+      "throughput_avg_tps": 7.025537759454289,
+      "throughput_p50_tps": 8.729913175984104,
+      "itl_avg_ms": 142.3378585723629,
+      "itl_p50_ms": 108.43122282834806,
+      "latency_avg_s": 16.20328414016356,
+      "latency_p50_s": 13.232173583004624,
+      "latency_p99_s": 64.21162262512371,
+      "output_throughput_tps": 8.521021727822534,
+      "input_throughput_tps": 573.4169109758832,
+      "total_token_throughput_tps": 581.9379327037058,
+      "wall_time_s": 802.4859246248379,
+      "error_samples": [
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "29/99 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.06x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 4,
+      "num_requests": 100,
+      "successful": 99,
+      "failed": 1,
+      "total_tokens_generated": 6739,
+      "total_output_tokens": 6838,
+      "tokens_per_chunk": 1.0146906069149726,
+      "total_input_tokens": 460159,
+      "server_usage_available": true,
+      "ttft_avg_ms": 6824.015090023309,
+      "ttft_p50_ms": 5605.2404581569135,
+      "ttft_p99_ms": 20773.467750055715,
+      "throughput_avg_tps": 3.5008231295880154,
+      "throughput_p50_tps": 4.502233511268137,
+      "itl_avg_ms": 285.6471072612235,
+      "itl_p50_ms": 199.40469318217683,
+      "latency_avg_s": 26.441902303023998,
+      "latency_p50_s": 18.156399000203237,
+      "latency_p99_s": 92.20546275004745,
+      "output_throughput_tps": 10.353770795268911,
+      "input_throughput_tps": 696.750631088059,
+      "total_token_throughput_tps": 707.1044018833278,
+      "wall_time_s": 660.4357132499572,
+      "error_samples": [
+        "400, message='Bad Request', url='http://localhost:8001/v1/chat/completions'"
+      ],
+      "sanity_warnings": [
+        "29/99 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 1.06x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    }
+  ],
+  "total_duration_s": 2447.0620872918516
+}

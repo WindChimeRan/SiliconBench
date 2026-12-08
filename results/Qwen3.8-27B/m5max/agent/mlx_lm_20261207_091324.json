@@ -1,0 +1,143 @@
+{
+  "framework": "mlx_lm",
+  "framework_version": {
+    "mlx-lm": "0.32.3.dev26+g3c5fda5c2",
+    "mlx": "0.32.5",
+    "version": "0.32.3.dev26+g3c5fda5c2"
+  },
+  "run_config": {
+    "concurrency_levels": [
+      1,
+      2,
+      4
+    ],
+    "levels_share_server": false,
+    "requests_per_level": 100,
+    "warmup": 3,
+    "split": "agent",
+    "prompts": "hub@3e9fa20c6fc6de333c5cb40e5da46d001194443c",
+    "serve_env": {
+      "LLAMACPP_CTX_SIZE": "65536",
+      "OLLAMA_CONTEXT_LENGTH": "16384",
+      "OMLX_CACHE_MODE": "ram",
+      "OMLX_HOT_CACHE_SIZE": "8GB",
+      "VLLM_METAL_MAX_MODEL_LEN": "16384"
+    }
+  },
+  "model": "/Users/ranran/workspace/SiliconBench/.models/Qwen3.8-27B-8bit-mlx",
+  "endpoint": "http://localhost:8002",
+  "timestamp": "2026-12-07T09:13:32",
+  "machine": {
+    "host": "Ranrans-Mac-Studio.local",
+    "chip": "Apple M5 Max",
+    "os": "Darwin 27.2.0"
+  },
+  "concurrency_results": [
+    {
+      "concurrency": 1,
+      "num_requests": 100,
+      "successful": 29,
+      "failed": 71,
+      "total_tokens_generated": 3878,
+      "total_output_tokens": 4932,
+      "tokens_per_chunk": 1.2717895822588963,
+      "total_input_tokens": 116995,
+      "server_usage_available": true,
+      "ttft_avg_ms": 4074.254722687705,
+      "ttft_p50_ms": 3730.182999977842,
+      "ttft_p99_ms": 9348.831458948553,
+      "throughput_avg_tps": 21.579797533910906,
+      "throughput_p50_tps": 17.089891118238853,
+      "itl_avg_ms": 46.339637729620996,
+      "itl_p50_ms": 57.82647395729631,
+      "latency_avg_s": 13.964736870666645,
+      "latency_p50_s": 13.999197707977146,
+      "latency_p99_s": 21.007406332995743,
+      "output_throughput_tps": 5.953250865767195,
+      "input_throughput_tps": 141.2207187835428,
+      "total_token_throughput_tps": 147.17396964930998,
+      "wall_time_s": 828.4549250830896,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a000_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a001_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a002_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a003_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a004_vlong_clawsbench' (requested max_tokens=256, finish_reason=tool_calls)"
+      ],
+      "sanity_warnings": [
+        "12/29 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 5.83x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 2,
+      "num_requests": 100,
+      "successful": 29,
+      "failed": 71,
+      "total_tokens_generated": 3992,
+      "total_output_tokens": 4997,
+      "tokens_per_chunk": 1.251753507014028,
+      "total_input_tokens": 116995,
+      "server_usage_available": true,
+      "ttft_avg_ms": 4996.093994231317,
+      "ttft_p50_ms": 4450.827875174582,
+      "ttft_p99_ms": 11682.256791042164,
+      "throughput_avg_tps": 11.732034220888329,
+      "throughput_p50_tps": 11.44181301571362,
+      "itl_avg_ms": 85.23671011967792,
+      "itl_p50_ms": 78.99254642864119,
+      "latency_avg_s": 23.581258883595403,
+      "latency_p50_s": 21.957171875052154,
+      "latency_p99_s": 49.390559874940664,
+      "output_throughput_tps": 7.45042439319507,
+      "input_throughput_tps": 174.43714266196864,
+      "total_token_throughput_tps": 181.88756705516371,
+      "wall_time_s": 670.7000482501462,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a000_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a001_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a002_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a003_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a004_vlong_clawsbench' (requested max_tokens=256, finish_reason=tool_calls)"
+      ],
+      "sanity_warnings": [
+        "11/29 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 5.90x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    },
+    {
+      "concurrency": 4,
+      "num_requests": 100,
+      "successful": 30,
+      "failed": 70,
+      "total_tokens_generated": 4179,
+      "total_output_tokens": 5169,
+      "tokens_per_chunk": 1.2368987796123474,
+      "total_input_tokens": 122775,
+      "server_usage_available": true,
+      "ttft_avg_ms": 7911.742391716689,
+      "ttft_p50_ms": 7453.43462494202,
+      "ttft_p99_ms": 21111.807834124193,
+      "throughput_avg_tps": 5.614268917109386,
+      "throughput_p50_tps": 4.0507835883616625,
+      "itl_avg_ms": 178.1175812495404,
+      "itl_p50_ms": 207.9584284574198,
+      "latency_avg_s": 46.34379063477584,
+      "latency_p50_s": 47.4337685839273,
+      "latency_p99_s": 75.11801375006326,
+      "output_throughput_tps": 8.769858261319415,
+      "input_throughput_tps": 208.3032207455003,
+      "total_token_throughput_tps": 217.07307900681974,
+      "wall_time_s": 589.4051928750705,
+      "error_samples": [
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a000_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a001_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a002_vlong_bfcl_v3' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a003_vlong_hermes' (requested max_tokens=256, finish_reason=tool_calls)",
+        "silent failure: server returned OK but generated only 0 token(s) for prompt 'a004_vlong_clawsbench' (requested max_tokens=256, finish_reason=tool_calls)"
+      ],
+      "sanity_warnings": [
+        "11/30 requests had server completion_tokens diverging >5% from SSE chunk count (avg ratio 5.97x): the framework bundles multiple tokens per SSE delta. throughput_avg_tps and itl_avg_ms use the server token count and are unaffected; itl_p50_ms is still chunk-derived and is NOT comparable against a non-bundling framework."
+      ]
+    }
+  ],
+  "total_duration_s": 2178.885004999116
+}
