@@ -12,5 +12,6 @@ MLX_REPO="mlx-community/Inkling-2-Mini-4bit"
 MLX_DIR_NAME="Inkling-2-Mini-4bit-mlx"
 HF_REPO="thinkingmachines/Inkling-2-Mini"
 HF_DIR_NAME="Inkling-2-Mini"
+MLX_VLM_MODEL="$MODELS_DIR/$HF_DIR_NAME"
 OLLAMA_MODEL_NAME="inkling-2-mini:latest"
 VLLM_METAL_SPECULATIVE_CONFIG='{"method":"dflash","model":"RedHatAI/Inkling-2-Mini-speculator.dflash2","num_speculative_tokens":8}'

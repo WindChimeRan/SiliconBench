@@ -69,6 +69,14 @@ MODEL_NOTE = {
         "No peak-memory column: the memory sidecar traced only the last "
         "concurrency level of each run, so this model's memory needs a "
         "re-measure.",
+    "Inkling-2-Mini":
+        "4-bit checkpoints at concurrency 1/2/4. Weight formats and on-disk "
+        "sizes differ slightly by engine: vllm-metal* and mlx-vlm load the "
+        "official thinkingmachines/Inkling-2-Mini release (NVFP4, 19 GB "
+        "including vision + MTP weights); omlx and splash* load "
+        "mlx-community/Inkling-2-Mini-4bit (MLX affine 4-bit, 16 GB); "
+        "llama.cpp loads Unsloth UD-Q4_K_M (15 GB); ollama loads "
+        "inkling-2-mini:latest (Q4, 20 GB).",
 }
 SPLITS = ["chat", "agent"]
 SORT_LEVEL = LEVELS[-1]   # tables default-sort by tok/s at this concurrency

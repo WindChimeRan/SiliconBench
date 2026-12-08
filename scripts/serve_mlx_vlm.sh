@@ -16,7 +16,7 @@ source "$VENV_DIR/bin/activate"
 echo "=== Starting mlx_vlm server on port $MLX_VLM_PORT ==="
 
 python -m mlx_vlm.server \
-    --model "$MLX_MODEL" \
+    --model "${MLX_VLM_MODEL:-$MLX_MODEL}" \
     --host 127.0.0.1 \
     --port "$MLX_VLM_PORT" \
     ${MLX_VLM_SERVE_EXTRA_ARGS:-} \
